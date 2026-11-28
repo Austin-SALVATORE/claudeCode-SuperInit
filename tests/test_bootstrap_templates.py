@@ -59,7 +59,7 @@ FOUND = ("CLAUDE.md", "rules/operating-model.md", "skills/milestone-acceptance/S
 # on purpose: it is the one place that says the alone case was changed.
 ALONE_SHA256 = {
     "CLAUDE.md": "55c0f70f2a1aa1f51d7a3c6a16e6a4d24b921477bb64ae364b34d8b7677bc2ca",
-    "rules/operating-model.md": "4fc7a10aa5e747fc0a3821b6dd02fe1a7640d843251e05d145712b38a366613d",
+    "rules/operating-model.md": "c8b251ab8b470c376a6ad60538f5184082cc0e1134448640c83ce90f13b97313",  # 2.6.1: the architect's tier is Fable
     "rules/verification.md": "26bf4ed192a6e8584a7df99296550a8ce70a1a64d0cf01a1a27951f5f93fca19",
     "rules/release-choreography.md": "10a1d1c0de253029b69605b50001b89162f98286a8987765c9b0a71d18b61308",
     "docs/workstreams/README.md": "b2516ab000bfd4d86d086dde2556983a078772865563c7edb283ffa3730d30dc",
@@ -237,6 +237,14 @@ def test_roster_names_only_agents_omc_ships():
         assert effort.strip("` ").lower() == "high", f"row '{role}': effort {effort!r}"
     for must in ("architect", "designer", "executor", "qa-tester", "code-reviewer", "verifier"):
         assert must in seen, f"the roster has no row for {must}"
+
+
+def test_roster_architect_runs_on_fable():
+    """The owner's decision of 28 Nov 2026: the architect runs on Fable in every project, so the roster a new project is
+    scaffolded with names Fable as the architect's tier."""
+    rows = table_rows(section(template_text("rules/operating-model.md"), "The roster"))[1:]
+    tiers = {re.findall(r"`([^`]+)`", agent)[0]: tier for role, agent, tier, *_ in rows if role.lower() == "architect"}
+    assert tiers.get("architect") == "Fable", f"the architect's row says {tiers.get('architect')!r}, not Fable"
 
 
 def test_no_model_id_or_local_path_in_templates():

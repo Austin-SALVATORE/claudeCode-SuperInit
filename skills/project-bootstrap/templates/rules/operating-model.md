@@ -27,7 +27,7 @@ the project needs another.
 | Role | Agent | Model tier | Effort |
 |---|---|---|---|
 | Coordinator | the session itself | Opus | `high` |
-| Architect | `architect` | Opus | `high` |
+| Architect | `architect` | Fable | `high` |
 | Designer | `designer` | Fable | `high` |
 | Executor, complex work | `executor` | Sonnet | `high` |
 | QA | `qa-tester` | Sonnet | `high` |
